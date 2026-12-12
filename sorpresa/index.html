@@ -37,13 +37,53 @@
   .bow:before,.bow:after{content:"";position:absolute;top:0;width:50%;height:100%;border:2vw solid var(--fucsia);border-radius:50% 50% 10% 50%}
   .bow:before{left:0;transform:rotate(-20deg)}.bow:after{right:0;transform:rotate(20deg) scaleX(-1)}
 
+  /* rayos de luz girando */
+  .rays{position:fixed;left:50%;top:36%;width:220vw;height:220vw;margin:-110vw 0 0 -110vw;z-index:2;opacity:0;
+        background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.55) 0 6deg,rgba(255,255,255,0) 6deg 18deg);
+        -webkit-mask:radial-gradient(circle,#000 0,#000 18%,transparent 55%);mask:radial-gradient(circle,#000 0,#000 18%,transparent 55%)}
+  .go .rays{animation:raysIn .8s 1.3s ease-out forwards, spin 14s 1.3s linear infinite}
+  @keyframes raysIn{to{opacity:1}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* destello blanco */
+  .flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:6}
+  .go .flash{animation:flash .7s 1.25s ease-out}
+  @keyframes flash{0%{opacity:0}15%{opacity:.9}100%{opacity:0}}
+  .go.shake{animation:shake .5s 1.3s}
+  @keyframes shake{0%,100%{transform:none}20%{transform:translate(-1.5vw,1vw)}40%{transform:translate(1.5vw,-1vw)}60%{transform:translate(-1vw,-.5vw)}80%{transform:translate(1vw,.5vw)}}
+
+  /* tu foto tipo polaroid */
+  .pol{position:fixed;left:50%;top:14vh;width:50vw;margin-left:-25vw;z-index:5;opacity:0}
+  .go .pol{animation:polIn 1.3s 1.45s cubic-bezier(.2,1.5,.4,1) forwards}
+  @keyframes polIn{0%{opacity:0;transform:translateY(60vh) scale(.1) rotate(-540deg)}70%{opacity:1}100%{opacity:1;transform:none}}
+  .pol .in{background:#fff;padding:2.2vw 2.2vw 7vw;border-radius:1vw;transform:rotate(-4deg);
+           box-shadow:0 0 0 .5vw rgba(249,168,212,.9),0 0 6vw rgba(236,72,153,.75),0 3vw 5vw -2vw rgba(138,46,85,.5);
+           animation:bob 3s 2.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(2deg) translateY(-1.5vw)}}
+  .pol img{display:block;width:100%;aspect-ratio:3/3.6;object-fit:cover;object-position:50% 20%;border-radius:.6vw}
+  .pol .cap{position:absolute;left:0;right:0;bottom:1.4vw;text-align:center;font-weight:700;font-size:4vw;color:var(--texto)}
+  .pol .tape{top:-2.6vw;width:20vw;margin-left:-10vw;height:5vw}
+  .orb{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 5s linear infinite}
+  .orb span{position:absolute;color:#fff;font-size:6vw;text-shadow:0 0 1.5vw #fff,0 0 3vw #EC4899}
+  .orb span:nth-child(1){transform:translate(-36vw,-3vw)}
+  .orb span:nth-child(2){transform:translate(31vw,-3vw)}
+  .orb span:nth-child(3){transform:translate(-3vw,-43vw);font-size:4vw}
+  .orb span:nth-child(4){transform:translate(-3vw,37vw);font-size:4vw}
+
+  /* titular SORPRESA letra por letra */
+  .head{position:fixed;left:0;right:0;top:6vh;text-align:center;z-index:7;white-space:nowrap}
+  .head b{display:inline-block;font-weight:700;font-size:13vw;color:#fff;opacity:0;
+          text-shadow:0 .5vw 0 #EC4899,0 1vw 0 #8A2E55,0 0 4vw rgba(236,72,153,.9)}
+  .go .head b{animation:letter .6s cubic-bezier(.2,1.8,.4,1) forwards, wave 1.6s ease-in-out infinite}
+  @keyframes letter{0%{opacity:0;transform:translateY(-30vh) scale(2) rotate(-30deg)}100%{opacity:1;transform:none}}
+  @keyframes wave{0%,100%{translate:0 0}50%{translate:0 -1.6vw}}
+
   /* tarjeta */
-  .card{position:fixed;left:50%;top:50%;width:82vw;margin-left:-41vw;transform:translateY(-50%);z-index:5;opacity:0;
-        text-align:center;color:var(--texto);padding:9vw 6vw 8vw;border-radius:3vw;
+  .card{position:fixed;left:50%;top:56vh;width:84vw;margin-left:-42vw;z-index:5;opacity:0;
+        text-align:center;color:var(--texto);padding:6vw 5vw 5vw;border-radius:3vw;
         background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.9) 0 .3vw,transparent .35vw) 0 0/7vw 7vw,linear-gradient(160deg,#FFF3F8,#FFD3E6);
         box-shadow:0 0 0 1.2vw rgba(255,255,255,.7),0 3vw 6vw -2vw rgba(138,46,85,.5),0 0 8vw rgba(236,72,153,.5)}
-  .go .card{animation:cardIn 1s 1.35s cubic-bezier(.2,1.6,.4,1) forwards}
-  @keyframes cardIn{0%{opacity:0;transform:translateY(-50%) scale(.3) rotate(-8deg)}100%{opacity:1;transform:translateY(-50%) scale(1) rotate(0)}}
+  .go .card{animation:cardIn 1s 2.6s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes cardIn{0%{opacity:0;transform:translateY(40vh) scale(.5) rotate(8deg)}100%{opacity:1;transform:none}}
   .card .float{animation:sway 4s ease-in-out infinite}
   @keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
   .tape{position:absolute;top:-3vw;left:50%;width:26vw;height:6vw;margin-left:-13vw;transform:rotate(-3deg);
@@ -53,21 +93,30 @@
        background:linear-gradient(90deg,#8A2E55,#EC4899,#F9A8D4,#EC4899,#8A2E55);background-size:200% 100%;
        -webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 2.5s linear infinite}
   @keyframes flow{to{background-position:-200% 0}}
-  .t1{font-weight:600;font-size:5vw;margin-top:3vw}
-  .gratis{display:inline-block;margin-top:2.5vw;padding:1.4vw 4vw;font-weight:700;font-size:7.4vw;line-height:1.1;color:#fff;background:var(--fucsia);
+  .t1{font-weight:600;font-size:4.8vw}
+  .gratis{display:inline-block;margin-top:2vw;padding:1.4vw 4vw;font-weight:700;font-size:6.4vw;line-height:1.1;color:#fff;background:var(--fucsia);
           border-radius:2vw;box-shadow:0 0 4vw rgba(236,72,153,.6);animation:pulse 1.4s ease-in-out infinite}
   @keyframes pulse{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.07) rotate(1deg)}}
-  .t2{font-weight:600;font-size:5vw;margin-top:3vw}
+  .t2{font-weight:600;font-size:4.6vw;margin-top:2.4vw}
   .marker{display:inline-block;margin-top:1vw;padding:.4vw 2.4vw;font-weight:700;font-size:5.6vw;white-space:nowrap;
           background:linear-gradient(transparent 35%,rgba(249,168,212,.85) 35% 88%,transparent 88%)}
-  .t3{font-weight:500;font-size:4.2vw;margin-top:3.4vw;opacity:.85}
+  .t3{font-weight:500;font-size:3.8vw;margin-top:2.6vw;opacity:.85}
   .tw{position:absolute;color:#fff;animation:tw 2.4s ease-in-out infinite;text-shadow:0 0 1.5vw #fff,0 0 3vw rgba(249,168,212,.9)}
   @keyframes tw{0%,100%{opacity:.2;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(30deg)}}
 </style>
 </head>
 <body>
-<div class="stage" id="stage">
+<div class="stage shake" id="stage">
   <div class="veil"></div>
+  <div class="rays"></div>
+  <div class="flash"></div>
+  <div class="head" id="head"></div>
+  <div class="pol"><div class="in">
+    <span class="tape"></span>
+    <img src="foto.jpg" alt="">
+    <div class="cap">¡con mis cuadernos! ♡</div>
+    <div class="orb"><span>✦</span><span>♥</span><span>✦</span><span>♡</span></div>
+  </div></div>
   <div class="gift"><div class="box"></div><div class="rib"></div><div class="lid"></div><div class="bow"></div></div>
   <div class="card"><div class="float">
     <span class="tape"></span>
@@ -75,7 +124,6 @@
     <span class="tw" style="top:4vw;right:-4vw;font-size:6vw;animation-delay:.6s">✦</span>
     <span class="tw" style="bottom:-4vw;left:8vw;font-size:5vw;animation-delay:1.2s">✧</span>
     <span class="tw" style="bottom:6vw;right:-3vw;font-size:7vw;animation-delay:1.8s">✦</span>
-    <div class="wow">¡SORPRESA!</div>
     <div class="t1">si entras hoy a Élite Creativa Studio</div>
     <div class="gratis">mi guía KDP GRATIS</div>
     <div class="t2">para vender tu planner</div>
@@ -114,7 +162,7 @@
   }
   function tick(){
     ctx.clearRect(0, 0, W, H);
-    if (rain && parts.length < 220 && Math.random() < .6) parts.push(piece(Math.random()*W, -20, false));
+    if (rain && parts.length < 320 && Math.random() < .6) parts.push(piece(Math.random()*W, -20, false));
     parts = parts.filter(p => p.y < H + 40 && p.x > -60 && p.x < W + 60);
     for (const p of parts){
       p.vx *= .985; p.vy = p.vy*.985 + .35*devicePixelRatio; if (p.vy > 4*devicePixelRatio) p.vy = 4*devicePixelRatio;
@@ -128,7 +176,20 @@
     requestAnimationFrame(tick);
   }
   tick();
+  const head = document.getElementById('head');
+  '¡SORPRESA!'.split('').forEach((ch, k) => {
+    const b = document.createElement('b'); b.textContent = ch;
+    b.style.animationDelay = (1.4 + k*0.08) + 's, ' + (2.4 + k*0.1) + 's';
+    head.appendChild(b);
+  });
+  function cannons(n){
+    for (let k = 0; k < n; k++){ const p = piece(0, H*.85, false); p.vx = (8 + Math.random()*14)*devicePixelRatio; p.vy = -(16 + Math.random()*16)*devicePixelRatio; parts.push(p) }
+    for (let k = 0; k < n; k++){ const p = piece(W, H*.85, false); p.vx = -(8 + Math.random()*14)*devicePixelRatio; p.vy = -(16 + Math.random()*16)*devicePixelRatio; parts.push(p) }
+  }
+  let timers = [];
   function play(){
+    timers.forEach(clearTimeout); timers = [];
+    [3200, 5200, 7200, 9600, 12500].forEach(t => timers.push(setTimeout(() => cannons(70), t)));
     stage.classList.remove('go'); void stage.offsetWidth; stage.classList.add('go');
     rain = false; setTimeout(boom, 1300);
   }
