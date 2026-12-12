@@ -52,16 +52,16 @@
   @keyframes shake{0%,100%{transform:none}20%{transform:translate(-1.5vw,1vw)}40%{transform:translate(1.5vw,-1vw)}60%{transform:translate(-1vw,-.5vw)}80%{transform:translate(1vw,.5vw)}}
 
   /* tu foto tipo polaroid */
-  .pol{position:fixed;left:50%;top:14vh;width:50vw;margin-left:-25vw;z-index:5;opacity:0}
+  .pol{position:fixed;left:50%;top:12.5vh;width:37vw;margin-left:-18.5vw;z-index:5;opacity:0}
   .go .pol{animation:polIn 1.3s 1.45s cubic-bezier(.2,1.5,.4,1) forwards}
   @keyframes polIn{0%{opacity:0;transform:translateY(60vh) scale(.1) rotate(-540deg)}70%{opacity:1}100%{opacity:1;transform:none}}
-  .pol .in{background:#fff;padding:2.2vw 2.2vw 7vw;border-radius:1vw;transform:rotate(-4deg);
+  .pol .in{background:#fff;padding:1.8vw 1.8vw 5.6vw;border-radius:1vw;transform:rotate(-4deg);
            box-shadow:0 0 0 .5vw rgba(249,168,212,.9),0 0 6vw rgba(236,72,153,.75),0 3vw 5vw -2vw rgba(138,46,85,.5);
            animation:bob 3s 2.8s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(2deg) translateY(-1.5vw)}}
   .pol img{display:block;width:100%;aspect-ratio:3/3.6;object-fit:cover;object-position:50% 20%;border-radius:.6vw}
-  .pol .cap{position:absolute;left:0;right:0;bottom:1.4vw;text-align:center;font-weight:700;font-size:4vw;color:var(--texto)}
-  .pol .tape{top:-2.6vw;width:20vw;margin-left:-10vw;height:5vw}
+  .pol .cap{position:absolute;left:0;right:0;bottom:1.2vw;text-align:center;font-weight:700;font-size:3.2vw;color:var(--texto)}
+  .pol .tape{position:absolute;top:-2.6vw;left:50%;width:18vw;margin-left:-9vw;height:4.4vw;transform:rotate(-3deg);background:repeating-linear-gradient(45deg,rgba(255,255,255,.7) 0 1vw,transparent 1vw 2vw),rgba(236,72,153,.55);clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,3% 96%,0 50%)}
   .orb{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 5s linear infinite}
   .orb span{position:absolute;color:#fff;font-size:6vw;text-shadow:0 0 1.5vw #fff,0 0 3vw #EC4899}
   .orb span:nth-child(1){transform:translate(-36vw,-3vw)}
@@ -78,15 +78,15 @@
   @keyframes wave{0%,100%{translate:0 0}50%{translate:0 -1.6vw}}
 
   /* tarjeta */
-  .card{position:fixed;left:50%;top:56vh;width:84vw;margin-left:-42vw;z-index:5;opacity:0;
-        text-align:center;color:var(--texto);padding:6vw 5vw 5vw;border-radius:3vw;
+  .card{position:fixed;left:50%;top:42vh;width:88vw;margin-left:-44vw;z-index:5;opacity:0;
+        text-align:center;color:var(--texto);padding:6vw 4.5vw 4.5vw;border-radius:3vw;
         background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.9) 0 .3vw,transparent .35vw) 0 0/7vw 7vw,linear-gradient(160deg,#FFF3F8,#FFD3E6);
         box-shadow:0 0 0 1.2vw rgba(255,255,255,.7),0 3vw 6vw -2vw rgba(138,46,85,.5),0 0 8vw rgba(236,72,153,.5)}
-  .go .card{animation:cardIn 1s 2.6s cubic-bezier(.2,1.6,.4,1) forwards}
+  .go .card{animation:cardIn .9s 2.4s cubic-bezier(.2,1.6,.4,1) forwards}
   @keyframes cardIn{0%{opacity:0;transform:translateY(40vh) scale(.5) rotate(8deg)}100%{opacity:1;transform:none}}
   .card .float{animation:sway 4s ease-in-out infinite}
   @keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
-  .tape{position:absolute;top:-3vw;left:50%;width:26vw;height:6vw;margin-left:-13vw;transform:rotate(-3deg);
+  .card .tape{position:absolute;top:-3.4vw;left:-5vw;width:15vw;height:4.4vw;margin-left:0;transform:rotate(-28deg);
         background:repeating-linear-gradient(45deg,rgba(255,255,255,.7) 0 1vw,transparent 1vw 2vw),rgba(236,72,153,.55);
         clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,3% 96%,0 50%)}
   .wow{font-weight:700;font-size:11vw;line-height:1.1;white-space:nowrap;
@@ -94,15 +94,27 @@
        -webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 2.5s linear infinite}
   @keyframes flow{to{background-position:-200% 0}}
   .t1{font-weight:600;font-size:4.8vw}
-  .gratis{display:inline-block;margin-top:2vw;padding:1.4vw 4vw;font-weight:700;font-size:6.4vw;line-height:1.1;color:#fff;background:var(--fucsia);
+  .gratis{display:inline-block;margin-top:1.6vw;padding:1.4vw 4vw;font-weight:700;font-size:6.6vw;line-height:1.1;color:#fff;background:var(--fucsia);
           border-radius:2vw;box-shadow:0 0 4vw rgba(236,72,153,.6);animation:pulse 1.4s ease-in-out infinite}
   @keyframes pulse{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.07) rotate(1deg)}}
-  .t2{font-weight:600;font-size:4.6vw;margin-top:2.4vw}
-  .marker{display:inline-block;margin-top:1vw;padding:.4vw 2.4vw;font-weight:700;font-size:5.6vw;white-space:nowrap;
+  .t2{font-weight:700;font-size:5vw;margin-top:2vw}
+  .marker{display:inline-block;margin-top:.6vw;padding:.4vw 2vw;font-weight:700;font-size:4.6vw;white-space:nowrap;
           background:linear-gradient(transparent 35%,rgba(249,168,212,.85) 35% 88%,transparent 88%)}
-  .t3{font-weight:500;font-size:3.8vw;margin-top:2.6vw;opacity:.85}
+  .t3{font-weight:500;font-size:3.4vw;margin-top:2vw;opacity:.85}
   .tw{position:absolute;color:#fff;animation:tw 2.4s ease-in-out infinite;text-shadow:0 0 1.5vw #fff,0 0 3vw rgba(249,168,212,.9)}
   @keyframes tw{0%,100%{opacity:.2;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(30deg)}}
+
+  /* aparece línea por línea, como video */
+  .sq{opacity:0}
+  .go .sq{animation:sq .6s var(--d) cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes sq{0%{opacity:0;transform:translateX(-12vw) scale(.6)}100%{opacity:1;transform:none}}
+  .hoy{color:#fff;background:var(--fucsia);padding:0 1.4vw;border-radius:1vw}
+  .inc{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.3vw 2.4vw;margin-top:2.6vw;text-align:left}
+  .inc li{font-weight:600;font-size:3.2vw;line-height:1.2;padding-left:4.6vw;position:relative}
+  .inc li:before{content:"✓";position:absolute;left:0;top:-.2vw;width:3.6vw;height:3.6vw;border-radius:50%;background:var(--fucsia);color:#fff;font-size:2.5vw;display:flex;align-items:center;justify-content:center}
+  .valor{margin-top:2.6vw;font-size:4.4vw;font-weight:700}
+  .valor s{opacity:.6;font-weight:600}
+  .valor b{color:#fff;background:linear-gradient(90deg,#EC4899,#F472B6);padding:.3vw 2.4vw;border-radius:99vw;display:inline-block;animation:pulse 1.2s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -124,12 +136,21 @@
     <span class="tw" style="top:4vw;right:-4vw;font-size:6vw;animation-delay:.6s">✦</span>
     <span class="tw" style="bottom:-4vw;left:8vw;font-size:5vw;animation-delay:1.2s">✧</span>
     <span class="tw" style="bottom:6vw;right:-3vw;font-size:7vw;animation-delay:1.8s">✦</span>
-    <div class="t1">si entras hoy a Élite Creativa Studio</div>
-    <div class="gratis">mi guía KDP GRATIS</div>
-    <div class="t2">para vender tu planner</div>
-    <div class="marker">impreso en Amazon ♡</div>
-    <div class="t3" id="hasta">solo para quien está en vivo · link en mi bio</div>
-  </div></div>
+    <div class="t1 sq" style="--d:3.0s">si entras <b class="hoy">HOY</b> a Élite Creativa Studio</div>
+    <div class="sq" style="--d:3.5s"><div class="gratis">te llevas GRATIS 🎁</div></div>
+    <div class="t2 sq" style="--d:4.0s">mi guía + video tutorial</div>
+    <div class="sq" style="--d:4.4s"><div class="marker">Tu Primer Libro en Amazon KDP</div></div>
+    <ul class="inc">
+      <li class="sq" style="--d:5.0s">Guía PDF de 11 capítulos</li>
+      <li class="sq" style="--d:5.4s">Video tutorial paso a paso</li>
+      <li class="sq" style="--d:5.8s">Planners, cuadernos y colorear</li>
+      <li class="sq" style="--d:6.2s">10 prompts para portadas</li>
+      <li class="sq" style="--d:6.6s">Bono: ChatGPT para KDP</li>
+      <li class="sq" style="--d:7.0s">Bono: Prompts maestros</li>
+    </ul>
+    <div class="valor sq" style="--d:7.6s"><s>$19.99</s> <b>DE REGALO</b></div>
+    <div class="t3 sq" style="--d:8.0s" id="hasta">solo para quien está en vivo · link en mi bio</div>
+</div></div>
 </div>
 <canvas id="c"></canvas>
 <script>
