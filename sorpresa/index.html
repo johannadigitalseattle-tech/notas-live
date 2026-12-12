@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorpresa Live · Johanna</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--texto:#8A2E55;--fucsia:#EC4899}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;background:transparent;overflow:hidden;font-family:'Mali','Helvetica Neue',Arial,sans-serif}
+  body.demo{background:#3a3a3a}
+  .stage{position:fixed;inset:0;pointer-events:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;z-index:3}
+
+  /* velo rosado suave para que se lea */
+  .veil{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,217,232,.55),rgba(138,46,85,.25) 70%);opacity:0}
+  .go .veil{animation:fade .6s ease-out forwards}
+  @keyframes fade{to{opacity:1}}
+
+  /* regalo */
+  .gift{position:fixed;left:50%;top:50%;width:34vw;height:34vw;margin:-17vw 0 0 -17vw;z-index:4;opacity:0}
+  .go .gift{animation:giftIn 1.6s ease-out forwards}
+  @keyframes giftIn{
+    0%{opacity:0;transform:scale(.2) rotate(-10deg)}
+    25%{opacity:1;transform:scale(1.05) rotate(4deg)}
+    35%{transform:scale(1) rotate(-6deg)}45%{transform:rotate(6deg)}55%{transform:rotate(-6deg)}65%{transform:rotate(4deg)}
+    80%{opacity:1;transform:scale(1.15)}
+    100%{opacity:0;transform:scale(1.6)}
+  }
+  .box{position:absolute;left:8%;right:8%;bottom:0;height:62%;background:linear-gradient(160deg,#FFD9E8,#F9A8D4);border-radius:1.5vw;box-shadow:0 2vw 4vw -1vw rgba(138,46,85,.4)}
+  .lid{position:absolute;left:2%;right:2%;top:22%;height:20%;background:linear-gradient(160deg,#FFE6F0,#F9A8D4);border-radius:1.5vw}
+  .go .lid{animation:lid 1.6s ease-in forwards}
+  @keyframes lid{0%,72%{transform:none}100%{transform:translateY(-40vh) rotate(-35deg);opacity:0}}
+  .rib{position:absolute;top:22%;bottom:0;left:50%;width:12%;margin-left:-6%;background:var(--fucsia)}
+  .bow{position:absolute;top:4%;left:50%;width:30%;height:22%;margin-left:-15%}
+  .bow:before,.bow:after{content:"";position:absolute;top:0;width:50%;height:100%;border:2vw solid var(--fucsia);border-radius:50% 50% 10% 50%}
+  .bow:before{left:0;transform:rotate(-20deg)}.bow:after{right:0;transform:rotate(20deg) scaleX(-1)}
+
+  /* tarjeta */
+  .card{position:fixed;left:50%;top:50%;width:82vw;margin-left:-41vw;transform:translateY(-50%);z-index:5;opacity:0;
+        text-align:center;color:var(--texto);padding:9vw 6vw 8vw;border-radius:3vw;
+        background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.9) 0 .3vw,transparent .35vw) 0 0/7vw 7vw,linear-gradient(160deg,#FFF3F8,#FFD3E6);
+        box-shadow:0 0 0 1.2vw rgba(255,255,255,.7),0 3vw 6vw -2vw rgba(138,46,85,.5),0 0 8vw rgba(236,72,153,.5)}
+  .go .card{animation:cardIn 1s 1.35s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes cardIn{0%{opacity:0;transform:translateY(-50%) scale(.3) rotate(-8deg)}100%{opacity:1;transform:translateY(-50%) scale(1) rotate(0)}}
+  .card .float{animation:sway 4s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+  .tape{position:absolute;top:-3vw;left:50%;width:26vw;height:6vw;margin-left:-13vw;transform:rotate(-3deg);
+        background:repeating-linear-gradient(45deg,rgba(255,255,255,.7) 0 1vw,transparent 1vw 2vw),rgba(236,72,153,.55);
+        clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,3% 96%,0 50%)}
+  .wow{font-weight:700;font-size:11vw;line-height:1.1;white-space:nowrap;
+       background:linear-gradient(90deg,#8A2E55,#EC4899,#F9A8D4,#EC4899,#8A2E55);background-size:200% 100%;
+       -webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 2.5s linear infinite}
+  @keyframes flow{to{background-position:-200% 0}}
+  .t1{font-weight:600;font-size:5vw;margin-top:3vw}
+  .gratis{display:inline-block;margin-top:2.5vw;padding:1.4vw 4vw;font-weight:700;font-size:7.4vw;line-height:1.1;color:#fff;background:var(--fucsia);
+          border-radius:2vw;box-shadow:0 0 4vw rgba(236,72,153,.6);animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.07) rotate(1deg)}}
+  .t2{font-weight:600;font-size:5vw;margin-top:3vw}
+  .marker{display:inline-block;margin-top:1vw;padding:.4vw 2.4vw;font-weight:700;font-size:5.6vw;white-space:nowrap;
+          background:linear-gradient(transparent 35%,rgba(249,168,212,.85) 35% 88%,transparent 88%)}
+  .t3{font-weight:500;font-size:4.2vw;margin-top:3.4vw;opacity:.85}
+  .tw{position:absolute;color:#fff;animation:tw 2.4s ease-in-out infinite;text-shadow:0 0 1.5vw #fff,0 0 3vw rgba(249,168,212,.9)}
+  @keyframes tw{0%,100%{opacity:.2;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(30deg)}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="veil"></div>
+  <div class="gift"><div class="box"></div><div class="rib"></div><div class="lid"></div><div class="bow"></div></div>
+  <div class="card"><div class="float">
+    <span class="tape"></span>
+    <span class="tw" style="top:-6vw;left:-3vw;font-size:8vw">✦</span>
+    <span class="tw" style="top:4vw;right:-4vw;font-size:6vw;animation-delay:.6s">✦</span>
+    <span class="tw" style="bottom:-4vw;left:8vw;font-size:5vw;animation-delay:1.2s">✧</span>
+    <span class="tw" style="bottom:6vw;right:-3vw;font-size:7vw;animation-delay:1.8s">✦</span>
+    <div class="wow">¡SORPRESA!</div>
+    <div class="t1">si entras hoy a Élite Creativa Studio</div>
+    <div class="gratis">mi guía KDP GRATIS</div>
+    <div class="t2">para vender tu planner</div>
+    <div class="marker">impreso en Amazon ♡</div>
+    <div class="t3" id="hasta">solo para quien está en vivo · link en mi bio</div>
+  </div></div>
+</div>
+<canvas id="c"></canvas>
+<script>
+  // Al abrir: regalo que se sacude, se abre y explota confeti a pantalla completa.
+  // La tarjeta se queda con confeti suave cayendo.
+  // ?demo = fondo gris y se repite cada 15 s   ·   ?repetir=60 = se repite cada 60 s
+  // ?hasta=texto cambia la última línea (ej. ?hasta=solo hoy hasta las 9 PM)
+  const P = new URLSearchParams(location.search);
+  if (P.has('demo')) document.body.classList.add('demo');
+  if (P.get('hasta')) document.getElementById('hasta').textContent = P.get('hasta');
+  const stage = document.getElementById('stage');
+  const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+  let W, H; function rs(){W = cv.width = innerWidth*devicePixelRatio; H = cv.height = innerHeight*devicePixelRatio} rs(); addEventListener('resize', rs);
+  const pal = ['#EC4899','#F9A8D4','#FBCFE8','#FFFFFF','#FDE2A7','#F472B6','#FFD9E8','#DDF5EA'];
+  let parts = [];
+  function piece(x, y, burst){
+    const a = Math.random()*Math.PI*2, v = burst ? (6 + Math.random()*18) : 0;
+    return {x, y, vx: Math.cos(a)*v*devicePixelRatio, vy: (burst ? Math.sin(a)*v - 8 : 1 + Math.random()*2)*devicePixelRatio,
+      w: (6 + Math.random()*10)*devicePixelRatio, h: (4 + Math.random()*8)*devicePixelRatio, c: pal[Math.random()*pal.length|0],
+      r: Math.random()*6, vr: (Math.random()-.5)*.3, shape: Math.random() < .2 ? 'heart' : (Math.random() < .35 ? 'circle' : 'rect'), life: 1};
+  }
+  function heart(s){ctx.beginPath();ctx.moveTo(0,s*.3);ctx.bezierCurveTo(0,0,-s*.5,0,-s*.5,s*.3);ctx.bezierCurveTo(-s*.5,s*.6,0,s*.8,0,s);ctx.bezierCurveTo(0,s*.8,s*.5,s*.6,s*.5,s*.3);ctx.bezierCurveTo(s*.5,0,0,0,0,s*.3);ctx.fill()}
+  let rain = false;
+  function boom(){
+    for (let k = 0; k < 260; k++) parts.push(piece(W/2, H/2, true));
+    // cañones desde las esquinas de abajo
+    for (let k = 0; k < 120; k++){ const p = piece(0, H, false); p.vx = (8 + Math.random()*14)*devicePixelRatio; p.vy = -(18 + Math.random()*16)*devicePixelRatio; parts.push(p) }
+    for (let k = 0; k < 120; k++){ const p = piece(W, H, false); p.vx = -(8 + Math.random()*14)*devicePixelRatio; p.vy = -(18 + Math.random()*16)*devicePixelRatio; parts.push(p) }
+    rain = true;
+  }
+  function tick(){
+    ctx.clearRect(0, 0, W, H);
+    if (rain && parts.length < 220 && Math.random() < .6) parts.push(piece(Math.random()*W, -20, false));
+    parts = parts.filter(p => p.y < H + 40 && p.x > -60 && p.x < W + 60);
+    for (const p of parts){
+      p.vx *= .985; p.vy = p.vy*.985 + .35*devicePixelRatio; if (p.vy > 4*devicePixelRatio) p.vy = 4*devicePixelRatio;
+      p.x += p.vx + Math.sin(p.y/40)*.6; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      if (p.shape === 'heart') heart(p.w*1.4);
+      else if (p.shape === 'circle'){ctx.beginPath();ctx.arc(0,0,p.w/2.5,0,7);ctx.fill()}
+      else { ctx.scale(1, Math.cos(p.r*2)); ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h) }
+      ctx.restore();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+  function play(){
+    stage.classList.remove('go'); void stage.offsetWidth; stage.classList.add('go');
+    rain = false; setTimeout(boom, 1300);
+  }
+  play();
+  const rep = P.has('demo') ? 15 : +(P.get('repetir') || 0);
+  if (rep) setInterval(play, rep*1000);
+</script>
+</body>
+</html>
